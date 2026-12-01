@@ -1,6 +1,5 @@
 #include "poc.h"
 #include "world.h"
-#include <_stdlib.h>
 
 int poc_step_reward(World* w, int posY, int posX) {
     switch (w->grid[posY][posX]) {

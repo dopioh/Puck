@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "render.h"
-#include "world.h"
 
 
 void draw_typecase(TypeCase t) {
@@ -20,11 +19,17 @@ void draw_typecase(TypeCase t) {
     }
 }
 
-void draw_world(const World* w) {
+void draw_world(const World* w, Poc* p) {
     for (int i = 0; i < WORLD_Y_MAX; i++) {
         for (int j = 0; j < WORLD_X_MAX; j++) {
-            draw_typecase(w->grid[i][j]);
+            if (i == p->posY && j == p->posX) {
+                printf("N");
+            }
+            else {
+                draw_typecase(w->grid[i][j]);
+            }
         }
         printf("\n");
     }
+
 }
