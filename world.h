@@ -1,8 +1,8 @@
 #ifndef WORLD_H
 #define WORLD_H
 
-#define WORLD_X_MAX 500
-#define WORLD_Y_MAX 300
+#define WORLD_X_MAX 25
+#define WORLD_Y_MAX 10
 #define NB_FEED 4
 #define NB_TRAP 2
 
@@ -11,7 +11,6 @@ typedef enum {
     ROCK, // 1
     FEED, // 2
     TRAP, // 3
-    NB_ELEMENT // compteur de tout les champs de l'enum (sauf lui)
 } TypeCase;
 
 typedef struct {
