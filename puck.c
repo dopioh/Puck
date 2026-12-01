@@ -1,6 +1,18 @@
 #include "puck.h"
 #include "world.h"
 
+Puck puck_spawn(World* w) {
+    int puck_posX = 0;
+    int puck_posY = 0;
+    while (w->grid[puck_posY][puck_posX] != VOID) {
+        puck_posX = rand() % (WORLD_X_MAX - 2) + 1;
+        puck_posY = rand() % (WORLD_Y_MAX - 2) + 1;
+    }
+
+    Puck p = { puck_posX, puck_posY, 0, 0, 0 };
+    return p;
+}
+
 int puck_step_reward(World* w, int posY, int posX) {
     switch (w->grid[posY][posX]) {
         case VOID:
@@ -35,6 +47,8 @@ int puck_want_move(World* w, Puck* p, Move m) {
             break;
         case DROITE:
             wanted_posX++;
+            break;
+        default:
             break;
     }
 
