@@ -1,8 +1,8 @@
 #ifndef WORLD_H
 #define WORLD_H
 
-#define WORLD_X_MAX 25
-#define WORLD_Y_MAX 10
+#define WORLD_X_MAX 22
+#define WORLD_Y_MAX 8
 #define NB_FEED 4
 #define NB_TRAP 2
 

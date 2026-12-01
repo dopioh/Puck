@@ -20,7 +20,7 @@ void draw_typecase(TypeCase t) {
     }
 }
 
-void draw_world(World* w) {
+void draw_world(const World* w) {
     for (int i = 0; i < WORLD_Y_MAX; i++) {
         for (int j = 0; j < WORLD_X_MAX; j++) {
             draw_typecase(w->grid[i][j]);

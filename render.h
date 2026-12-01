@@ -4,6 +4,6 @@
 #include "world.h"
 
 void draw_typecase(TypeCase t);
-void draw_world(World* w);
+void draw_world(const World* w);
 
 #endif
