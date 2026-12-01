@@ -5,6 +5,6 @@
 #include "poc.h"
 
 void draw_typecase(TypeCase t);
-void draw_world(const World* w, Poc* p);
+void draw_world(const World* w, const Poc* p);
 
 #endif
