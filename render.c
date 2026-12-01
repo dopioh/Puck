@@ -19,7 +19,7 @@ void draw_typecase(TypeCase t) {
     }
 }
 
-void draw_world(const World* w, const Poc* p) {
+void draw_world(const World* w, const Puck* p) {
     printf("\033[2J\033[H");
     for (int i = 0; i < WORLD_Y_MAX; i++) {
         for (int j = 0; j < WORLD_X_MAX; j++) {

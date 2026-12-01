@@ -8,8 +8,8 @@ typedef struct {
     int posY;
     int score;
     int mort;
-    int fini; // cad poc vient de mangé, donc on a fini la simulation
-} Poc;
+    int fini; // cad puck vient de mangé, donc on a fini la simulation
+} Puck;
 
 typedef enum {
     HAUT,
@@ -18,7 +18,7 @@ typedef enum {
     DROITE
 } Move;
 
-int poc_step_reward(World* w, int posY, int posX);
-int poc_want_move(World* w, Poc* p, Move m);
+int puck_step_reward(World* w, int posY, int posX);
+int puck_want_move(World* w, Puck* p, Move m);
 
 #endif

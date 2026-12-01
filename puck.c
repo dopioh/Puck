@@ -1,7 +1,7 @@
-#include "poc.h"
+#include "puck.h"
 #include "world.h"
 
-int poc_step_reward(World* w, int posY, int posX) {
+int puck_step_reward(World* w, int posY, int posX) {
     switch (w->grid[posY][posX]) {
         case VOID:
             return -1;
@@ -17,7 +17,7 @@ int poc_step_reward(World* w, int posY, int posX) {
     }
 }
 
-int poc_want_move(World* w, Poc* p, Move m) {
+int puck_want_move(World* w, Puck* p, Move m) {
     int reward = 0;
     int wanted_posX = p->posX;
     int wanted_posY = p->posY;
@@ -38,7 +38,7 @@ int poc_want_move(World* w, Poc* p, Move m) {
             break;
     }
 
-    reward = poc_step_reward(w, wanted_posY, wanted_posX);
+    reward = puck_step_reward(w, wanted_posY, wanted_posX);
     block = w->grid[wanted_posY][wanted_posX];
 
     if (block != ROCK) {

@@ -1,1 +1,1 @@
-Poc is my first simple ai project
+Puck is my first simple ai project

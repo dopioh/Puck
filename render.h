@@ -2,9 +2,9 @@
 #define RENDER_H
 
 #include "world.h"
-#include "poc.h"
+#include "puck.h"
 
 void draw_typecase(TypeCase t);
-void draw_world(const World* w, const Poc* p);
+void draw_world(const World* w, const Puck* p);
 
 #endif
