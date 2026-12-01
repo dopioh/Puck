@@ -1,0 +1,7 @@
+*.o
+*.d
+
+/poc
+
+*.dSYM/
+.DS_Store

@@ -1,7 +1,7 @@
 CC      = cc
 CFLAGS  = -Wall -Wextra -std=c11 -g -MMD -MP
 
-NAME    = bestiole
+NAME    = poc
 SRC     = $(wildcard *.c)
 OBJ     = $(SRC:.c=.o)
 DEP     = $(OBJ:.o=.d)
@@ -24,5 +24,6 @@ clean:
 
 re: clean
 	$(MAKE) all
+	./$(NAME)
 
 -include $(DEP)
