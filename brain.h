@@ -10,5 +10,6 @@ typedef struct {
 
 Brain init_brain(void);
 Move best_move(Brain* b, Puck* p);
+void learning(Brain* b, Puck* p, int oldposY, int oldposX, Move m, int reward, int newposY, int newposX);
 
 #endif

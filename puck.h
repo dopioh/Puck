@@ -7,6 +7,7 @@
 typedef struct {
     int posX;
     int posY;
+    int pas;
     int score;
     int mort;
     int fini; // cad puck vient de mangé, donc on a fini la simulation

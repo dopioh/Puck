@@ -32,6 +32,6 @@ void draw_world(const World* w, const Puck* p) {
         }
         printf("\n");
     }
-    printf("%d\n", p->score);
+    printf("%d | %d\n", p->pas, p->score);
 
 }

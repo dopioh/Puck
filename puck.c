@@ -9,7 +9,7 @@ Puck puck_spawn(World* w) {
         puck_posY = rand() % (WORLD_Y_MAX - 2) + 1;
     }
 
-    Puck p = { puck_posX, puck_posY, 0, 0, 0 };
+    Puck p = { puck_posX, puck_posY, 0, 0, 0, 0};
     return p;
 }
 
@@ -66,5 +66,6 @@ int puck_want_move(World* w, Puck* p, Move m) {
         p->fini = 1;
     }
     p->score+=reward;
+    p->pas++;
     return reward;
 }
