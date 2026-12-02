@@ -5,7 +5,7 @@
 
 
 typedef struct {
-    double table[WORLD_Y_MAX][WORLD_X_MAX][4];
+    double table[WORLD_Y_MAX][WORLD_X_MAX][NB_MOVE];
 } Brain;
 
 Brain init_brain(void);

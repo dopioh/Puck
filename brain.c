@@ -8,23 +8,30 @@ Brain init_brain(void) {
     return b;
 }
 
-Move best_move(Brain* b, Puck* p) {
-    double value_list[NB_MOVE] = { b->table[p->posY][p->posX][HAUT], b->table[p->posY][p->posX][BAS], b->table[p->posY][p->posX][GAUCHE], b->table[p->posY][p->posX][DROITE] };
-    Move possibe_move[NB_MOVE] = {0};
+double best_note(Brain* b, int posX, int posY) {
+    double note_possible[NB_MOVE] = { b->table[posY][posX][HAUT], b->table[posY][posX][BAS], b->table[posY][posX][GAUCHE], b->table[posY][posX][DROITE] };
+    double note_max = note_possible[0];
 
-    double value_max = value_list[0];
     for (int i = 1; i < NB_MOVE; i++) {
-        if (value_list[i] > value_max) {
-            value_max = value_list[i];
+        if (note_possible[i] > note_max) {
+            note_max = note_possible[i];
         }
     }
+
+    return note_max;
+}
+
+Move best_move(Brain* b, Puck* p) {
+    double note_possible[NB_MOVE] = { b->table[p->posY][p->posX][HAUT], b->table[p->posY][p->posX][BAS], b->table[p->posY][p->posX][GAUCHE], b->table[p->posY][p->posX][DROITE] };
+    Move move_possible[NB_MOVE];
 
     int index=0;
+    double note_max = best_note(b, p->posX, p->posY);
     for (int i = 0; i < NB_MOVE; i++) {
-        if (value_list[i] == value_max) {
-            possibe_move[index++] = i;
+        if (note_possible[i] == note_max) {
+            move_possible[index++] = i;
         }
     }
 
-    return possibe_move[rand() % index];
+    return move_possible[rand() % index];
 }
