@@ -3,9 +3,9 @@
 
 
 World init_world(void) {
-    World w = {0}; // init de toutes les cases a 0
+    World w = {0};
 
-    // init cailloux, feed, trap
+    // init rock, feed, trap
     for (int i = 0; i < WORLD_Y_MAX; i++) {
         for (int j = 0; j < WORLD_X_MAX; j++) {
             if (i == 0 || j == 0 || i == WORLD_Y_MAX - 1 || j == WORLD_X_MAX - 1) {
@@ -26,7 +26,7 @@ World init_world(void) {
         }
     }
 
-    //spawn trap
+    // spawn trap
     int nb_trap_spawn = 0;
     while (nb_trap_spawn < NB_TRAP) {
         int x = rand() % (WORLD_X_MAX - 2) + 1;

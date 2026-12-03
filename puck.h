@@ -7,10 +7,10 @@
 typedef struct {
     int posX;
     int posY;
-    int pas;
+    int step;
     int score;
-    int mort;
-    int fini; // cad puck vient de mangé, donc on a fini la simulation
+    int dead;
+    int has_eaten;
 } Puck;
 
 typedef enum {

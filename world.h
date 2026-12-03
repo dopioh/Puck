@@ -7,7 +7,7 @@
 #define NB_TRAP 2
 
 typedef enum {
-    VOID, // pour le compilateur VOID vaut 0
+    VOID, // 0
     ROCK, // 1
     FEED, // 2
     TRAP, // 3

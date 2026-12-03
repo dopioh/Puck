@@ -5,6 +5,7 @@
 
 #define GAMMA 0.9
 #define ALPHA 0.5
+#define EPSILON 0.1
 
 Brain init_brain(void) {
     Brain b = {0};
@@ -12,7 +13,7 @@ Brain init_brain(void) {
 }
 
 double best_note(Brain* b, int posY, int posX) {
-    double note_possible[NB_MOVE] = { b->table[posY][posX][HAUT], b->table[posY][posX][BAS], b->table[posY][posX][GAUCHE], b->table[posY][posX][DROITE] };
+    double note_possible[NB_MOVE] = { b->book[posY][posX][HAUT], b->book[posY][posX][BAS], b->book[posY][posX][GAUCHE], b->book[posY][posX][DROITE] };
     double note_max = note_possible[0];
 
     for (int i = 1; i < NB_MOVE; i++) {
@@ -24,8 +25,15 @@ double best_note(Brain* b, int posY, int posX) {
     return note_max;
 }
 
-Move best_move(Brain* b, Puck* p) {
-    double note_possible[NB_MOVE] = { b->table[p->posY][p->posX][HAUT], b->table[p->posY][p->posX][BAS], b->table[p->posY][p->posX][GAUCHE], b->table[p->posY][p->posX][DROITE] };
+Move best_move(Brain* b, Puck* p, int random) {
+    if (random) {
+        double r = (double) rand() / RAND_MAX;
+        if (r <= EPSILON) {
+            return rand() % NB_MOVE;
+        }
+    }
+
+    double note_possible[NB_MOVE] = { b->book[p->posY][p->posX][HAUT], b->book[p->posY][p->posX][BAS], b->book[p->posY][p->posX][GAUCHE], b->book[p->posY][p->posX][DROITE] };
     Move move_possible[NB_MOVE];
 
     int index=0;
@@ -41,12 +49,11 @@ Move best_move(Brain* b, Puck* p) {
 
 void learning(Brain* b, Puck* p, int oldposY, int oldposX, Move m, int reward, int newposY, int newposX) {
     double target;
-
-    if (p->fini == 1 || p->mort == 1) {
+    if (p->has_eaten == 1 || p->dead == 1) {
         target = reward;
     }
     else {
         target = reward + (GAMMA * best_note(b, newposY, newposX));
     }
-    b->table[oldposY][oldposX][m] = b->table[oldposY][oldposX][m] + ALPHA * (target - b->table[oldposY][oldposX][m]);
+    b->book[oldposY][oldposX][m] = b->book[oldposY][oldposX][m] + ALPHA * (target - b->book[oldposY][oldposX][m]);
 }

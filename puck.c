@@ -60,12 +60,12 @@ int puck_want_move(World* w, Puck* p, Move m) {
         p->posY = wanted_posY;
     }
     if (block == TRAP) {
-        p->mort = 1;
+        p->dead = 1;
     }
     else if (block == FEED) {
-        p->fini = 1;
+        p->has_eaten = 1;
     }
     p->score+=reward;
-    p->pas++;
+    p->step++;
     return reward;
 }
