@@ -1,6 +1,6 @@
 # Puck
 
-<img src="assets/puck.png" alt="Puck" align="right" width="200">
+<img src="assets/puck.png" alt="Puck" align="right" width="180">
 
 My first AI written in C, from scratch. She's called Puck!
 
