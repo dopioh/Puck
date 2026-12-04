@@ -1,7 +1,4 @@
-*.o
-*.d
-
-/poc
+/build/
 
 *.dSYM/
 .DS_Store

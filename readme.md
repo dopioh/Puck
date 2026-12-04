@@ -1,6 +1,6 @@
 # Puck
 
-<img src="assets/puck.png" alt="Puck" align="right" width="220">
+<img src="assets/puck.png" alt="Puck" align="right" width="200">
 
 My first AI written in C, from scratch. She's called Puck!
 
@@ -8,7 +8,7 @@ My first AI written in C, from scratch. She's called Puck!
 
 She learns with **Q-learning**: nobody tells her where the food is, she figures it out from the rewards she receives.
 
-<p align="center">
+<p>
   <img src="assets/heatmap.png" alt="Heatmap of Puck's brain after training" width="700">
   <em>Puck's brain after 1000 episodes</em>
 </p>
@@ -23,11 +23,11 @@ She learns with **Q-learning**: nobody tells her where the food is, she figures 
 make run
 ```
 
-`make` builds the `puck` executable; `make run` builds and runs it; `make clean` removes generated files.
+`make` builds the `build/puck` executable; `make run` builds and runs it; `make clean` removes generated files.
 
 After run the program you should see something like this:
 
-<p align=left>
+<p>
 <img src="assets/average.png" alt="Training statistics, every 100 episodes" width="700">
 <em>average number of steps drops from 25 to under 4, and Puck almost never dies after the first 300 episodes!</p>
 </p>
@@ -97,11 +97,17 @@ With probability ε, Puck plays a random action instead of the best one. This le
 
 | file | contents |
 |---|---|
-| `world.c/h` | the grid, cell types, map generation |
-| `puck.c/h` | the creature: spawning, moving, rewards |
-| `brain.c/h` | the Q-table: action choice, exploration, learning |
-| `render.c/h` | terminal display: the map and the brain heatmap |
-| `average.c/h` | training statistics, grouped by batches of episodes |
-| `main.c` | the training loop |
+| `src/world.c`, `include/world.h` | the grid, cell types, map generation |
+| `src/puck.c`, `include/puck.h` | the creature: spawning, moving, rewards |
+| `src/brain.c`, `include/brain.h` | the Q-table: action choice, exploration, learning |
+| `src/render.c`, `include/render.h` | terminal display: the map and the brain heatmap |
+| `src/average.c`, `include/average.h` | training statistics, grouped by batches of episodes |
+| `src/main.c` | the training loop |
 
 ---
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
