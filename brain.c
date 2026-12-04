@@ -12,39 +12,42 @@ Brain init_brain(void) {
     return b;
 }
 
-double best_note(Brain* b, int posY, int posX) {
-    double note_possible[NB_MOVE] = { b->book[posY][posX][HAUT], b->book[posY][posX][BAS], b->book[posY][posX][GAUCHE], b->book[posY][posX][DROITE] };
-    double note_max = note_possible[0];
+double best_note(const Brain* b, int posY, int posX) {
+    double note_max = b->book[posY][posX][0];
 
-    for (int i = 1; i < NB_MOVE; i++) {
-        if (note_possible[i] > note_max) {
-            note_max = note_possible[i];
+    for (int m = 1; m < NB_MOVE; m++) {
+        if (b->book[posY][posX][m] > note_max) {
+            note_max = b->book[posY][posX][m];
         }
     }
 
     return note_max;
 }
 
-Move best_move(Brain* b, Puck* p, int random) {
-    if (random) {
+int best_moves(const Brain* b, int posY, int posX, Move dirs[NB_MOVE]) {
+    double note_max = best_note(b, posY, posX);
+    int count = 0;
+
+    for (int m = 0; m < NB_MOVE; m++) {
+        if (b->book[posY][posX][m] == note_max) {
+            dirs[count++] = m;
+        }
+    }
+
+    return count;
+}
+
+Move best_move(Brain* b, Puck* p, int random_exploration) {
+    if (random_exploration) {
         double r = (double) rand() / RAND_MAX;
         if (r <= EPSILON) {
             return rand() % NB_MOVE;
         }
     }
 
-    double note_possible[NB_MOVE] = { b->book[p->posY][p->posX][HAUT], b->book[p->posY][p->posX][BAS], b->book[p->posY][p->posX][GAUCHE], b->book[p->posY][p->posX][DROITE] };
-    Move move_possible[NB_MOVE];
-
-    int index=0;
-    double note_max = best_note(b, p->posY, p->posX);
-    for (int i = 0; i < NB_MOVE; i++) {
-        if (note_possible[i] == note_max) {
-            move_possible[index++] = i;
-        }
-    }
-
-    return move_possible[rand() % index];
+    Move dirs[NB_MOVE];
+    int count = best_moves(b, p->posY, p->posX, dirs);
+    return dirs[rand() % count];
 }
 
 void learning(Brain* b, Puck* p, int oldposY, int oldposX, Move m, int reward, int newposY, int newposX) {

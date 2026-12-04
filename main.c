@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <time.h>
 #include <unistd.h>
-#include "world.h"
 #include "render.h"
+#include "world.h"
 #include "puck.h"
 #include "brain.h"
 #include "average.h"
@@ -28,14 +28,5 @@ int main(void) {
         average_add(&a, &p);
     }
 
-    // for (int i = 0; i < 5; i++) {
-    //     Puck p = puck_spawn(&w);
-    //     while (p.has_eaten == 0 && p.dead == 0) {
-    //         Move dir = best_move(&b, &p, 0);
-    //         int reward = puck_want_move(&w, &p, dir);
-    //         draw_world(&w, &p);
-    //         usleep(150000);
-    //     }
-    // }
-
+    draw_heatmap(&w, &b);
 }

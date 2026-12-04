@@ -1,7 +1,7 @@
 CC      = cc
 CFLAGS  = -Wall -Wextra -std=c11 -g -MMD -MP
 
-NAME    = poc
+NAME    = puck
 SRC     = $(wildcard *.c)
 OBJ     = $(SRC:.c=.o)
 DEP     = $(OBJ:.o=.d)
