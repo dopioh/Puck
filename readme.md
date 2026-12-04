@@ -6,7 +6,7 @@ My first AI written in C, from scratch. She's called Puck!
 
 **Puck** is a little creature living on a grid. At first she knows nothing: she wanders around at random, bumps into walls and falls into traps. Through trial and error, she **teaches herself** to head straight for the nearest food while avoiding danger.
 
-She learns with **Q-learning**, a reinforcement learning method: nobody tells her where the food is, she figures it out from the rewards she receives.
+She learns with **Q-learning**: nobody tells her where the food is, she figures it out from the rewards she receives.
 
 <p align="center">
   <img src="assets/heatmap.png" alt="Heatmap of Puck's brain after training" width="700">
