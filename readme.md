@@ -31,7 +31,7 @@ After run the program you should see something like this:
 <p>
 <img src="assets/average.png" alt="Training statistics, every 100 episodes" width="700">
 <br>
-<em>average number of steps drops from 25 to under 4, and Puck almost never dies after the first 300 episodes!</p>
+<em>average number of steps drops from 25 to under 4, and Puck almost never dies after the first 300 episodes!</em>
 </p>
 
 - `step`: average number of steps per episode. It goes down as Puck learns.
