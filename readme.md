@@ -10,6 +10,7 @@ She learns with **Q-learning**: nobody tells her where the food is, she figures 
 
 <p>
   <img src="assets/heatmap.png" alt="Heatmap of Puck's brain after training" width="700">
+  <br>
   <em>Puck's brain after 1000 episodes</em>
 </p>
 
@@ -29,6 +30,7 @@ After run the program you should see something like this:
 
 <p>
 <img src="assets/average.png" alt="Training statistics, every 100 episodes" width="700">
+<br>
 <em>average number of steps drops from 25 to under 4, and Puck almost never dies after the first 300 episodes!</p>
 </p>
 
